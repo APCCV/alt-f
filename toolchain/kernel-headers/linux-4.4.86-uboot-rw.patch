@@ -1,0 +1,27 @@
+--- linux-4.4.86-orig/arch/arm/boot/dts/kirkwood-dnskw.dtsi	2014-12-07 22:21:05.000000000 +0000
++++ linux-4.4.86/arch/arm/boot/dts/kirkwood-dnskw.dtsi	2015-10-28 17:11:06.779240420 +0000
+@@ -189,7 +189,6 @@
+ 	partition@0 {
+ 		label = "u-boot";
+ 		reg = <0x0000000 0x100000>;
+-		read-only;
+ 	};
+ 
+ 	partition@100000 {
+@@ -216,6 +215,16 @@
+ 		label = "config";
+ 		reg = <0x7b00000 0x500000>;
+ 	};
++
++	partition@7f00000 {
++		label = "ubi";
++		reg = <0x0100000 0x7f00000>;
++	};
++
++	partition@7fe0000 {
++		label = "env";
++		reg = <0x0e0000 0x20000>;
++	};
+ };
+ 
+ &mdio {
